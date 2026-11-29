@@ -24,6 +24,9 @@
     %h2.h3 #{@chord.display_symbol} au piano
     = piano_image_tag(@chord)
 
+- if guitar
+  = render 'chords/guitar_story'
+
 = render 'chords/voicings'
 
 -if @chord.chord_scales.size > 1

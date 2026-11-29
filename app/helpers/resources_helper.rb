@@ -1,6 +1,7 @@
 module ResourcesHelper
   AMAZON = 'https://www.amazon.fr/dp/%s?tag=theoriemusicale-21'
   BLOG = 'https://www.camilleroux.com'
+  GUITAR_STORY_URL = "#{BLOG}/comment-jai-appris-la-guitare-electrique-en-6-mois/"
 
   PARTITION_INTERIEURE = { title: 'La partition intérieure', tag: 'Jacques Siron', rel: 'sponsored noopener', url: format(AMAZON, '2907891030'),
     text: "Le livre de référence sur la théorie musicale pour le jazz et les musiques improvisées. Une vraie bible de 768 pages, utile au débutant comme à l'improvisateur aguerri, à l'enseignant ou au simple curieux." }.freeze
@@ -22,7 +23,7 @@ module ResourcesHelper
         text: "Le projet dont le code a servi de base à ce site : accords, gammes, modes et progressions d'accords." }
     ]],
     ['Guitare', [
-      { title: "Comment j'ai appris la guitare électrique en 6 mois", tag: 'Mon blog', url: "#{BLOG}/comment-jai-appris-la-guitare-electrique-en-6-mois/",
+      { title: "Comment j'ai appris la guitare électrique en 6 mois", tag: 'Mon blog', url: GUITAR_STORY_URL,
         text: "Mon retour d'expérience sur l'apprentissage de la guitare électrique : méthode, outils, progression et erreurs à éviter." },
       { title: 'Guitare::Improvisation', tag: 'Site', rel: 'nofollow noopener', url: 'http://www.guitare-improvisation.com/',
         text: "Un très bon site francophone pour apprendre à improviser à la guitare, avec des explications claires, bien illustrées et accompagnées d'exemples, et des vidéos à petit prix centrées sur un style ou un morceau." }

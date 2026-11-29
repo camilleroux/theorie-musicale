@@ -13,6 +13,11 @@ class ChordsControllerTest < ActionDispatch::IntegrationTest
     assert_select '.further-reading', 0
   end
 
+  test 'should link guitar chords to the guitar story' do
+    get '/accords/mineur-7'
+    assert_select '.guitar-story a[href=?][data-umami-event=guitar-story]', 'https://www.camilleroux.com/comment-jai-appris-la-guitare-electrique-en-6-mois/'
+  end
+
   test 'should keep the old title and description, and the searched symbol in the heading' do
     get '/tonalite/a/accords/mineur-7'
     assert_select 'title', 'Accord A (la) Mineur 7 | Théorie musicale'
