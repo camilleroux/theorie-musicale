@@ -29,4 +29,20 @@ class ScalesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '#pentatonique-definition', 0
   end
+
+  test 'the harmonic minor scale page presents the scale beyond its modes' do
+    get '/gammes/mineure-harmonique'
+    assert_response :success
+    assert_select 'title', 'Gamme mineure harmonique : notes, modes et accords | Théorie musicale'
+    assert_select 'meta[name=description][content^=?]', 'La gamme mineure harmonique : la mineure naturelle'
+    assert_select '#mineure-harmonique-tonalites tbody tr', 12
+    assert_select '#mineure-harmonique-tonalites a[href=?]', '/tonalite/d/gammes/mineure-harmonique/modes/mineure-harmonique', text: 'Ré mineur harmonique'
+    assert_select '#mineure-harmonique-tonalites a[href=?]', '/gammes/mineure-harmonique/modes/mineure-harmonique'
+    assert_select '#mineure-harmonique-tonalites a[href=?]', '/tonalite/cd/gammes/mineure-harmonique/modes/mineure-harmonique', text: 'Do dièse mineur harmonique'
+    assert_select 'a[href=?]', '/gammes/mineure-melodique'
+    assert_select '#harmonization'
+
+    get '/tonalite/a/gammes/mineure-harmonique'
+    assert_select '#mineure-harmonique-definition', 0
+  end
 end

@@ -55,6 +55,8 @@
         - @mode.related_chords.each do |chord|
           = render chord, key: chord.key
 
+= render @mode.detail_partial if @mode.detailed?
+
 = render 'shared/faq', title: "Questions sur #{@mode.heading_with_article}", items: Faq.for_mode(@mode)
 
 = render 'shared/further_reading'

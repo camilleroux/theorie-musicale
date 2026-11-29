@@ -51,7 +51,7 @@
               %td
                 = mode.step_names.join(" - ")
 
-  = render @scale.slug if @scale.detailed?
+  = render @scale.detail_partial if @scale.detailed?
 
   -if @scale.heptatonic?
     %nav#harmonization
