@@ -1,8 +1,0 @@
--# GA4 (property 386715920). Nothing is output until the measurement ID is set.
-- if Rails.env.production? && (ga_id = ApplicationHelper::GA4_MEASUREMENT_ID)
-  %script{async: true, src: "https://www.googletagmanager.com/gtag/js?id=#{ga_id}"}
-  :javascript
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '#{ga_id}');
