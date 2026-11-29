@@ -51,4 +51,18 @@ class ProgressionsControllerTest < ActionDispatch::IntegrationTest
     get '/tonalite/f/gammes/blues/modes/blues-majeure'
     assert_select '#blues-grids a[href=?]', '/progressions/blues?tonalite=f', text: 'Grille de blues 12 mesures en fa'
   end
+
+  test 'the blues page explains the grid bar by bar, in the selected key' do
+    get '/progressions/blues'
+    assert_select '#blues-mesures tbody tr', 7
+    assert_select '#blues-mesures', /C7/
+    assert_select '.faq__question', /blues en la/
+    assert_select 'script[type="application/ld+json"]', /FAQPage/
+
+    get '/progressions/blues?tonalite=a'
+    assert_select '#blues-mesures', /A7/
+
+    get '/progressions/blues-jazz'
+    assert_select '#blues-mesures', 0
+  end
 end

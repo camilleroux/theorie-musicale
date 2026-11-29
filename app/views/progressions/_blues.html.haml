@@ -1,0 +1,74 @@
+-# The 12-bar blues ("grille de blues", ~300 searches/month in France), in the selected key
+- i, iv, v = @grid_chords
+- in_a = @progression.chords_in(Key['A'])
+- in_e = @progression.chords_in(Key['E'])
+- symbols = ->(chords) { chords.map(&:display_symbol).to_sentence }
+
+%section#blues-mesures.mt-4
+  %h2.h3 La grille de blues mesure par mesure
+  .table-responsive
+    %table.table.table-sm
+      %thead
+        %tr
+          %th Mesures
+          %th Accord
+          %th Rôle
+      %tbody
+        %tr
+          %td 1 à 4
+          %td I7 (#{i.display_symbol})
+          %td On installe la tonique.
+        %tr
+          %td 5 et 6
+          %td IV7 (#{iv.display_symbol})
+          %td Premier changement, vers la sous-dominante.
+        %tr
+          %td 7 et 8
+          %td I7 (#{i.display_symbol})
+          %td Retour à la tonique.
+        %tr
+          %td 9
+          %td V7 (#{v.display_symbol})
+          %td Le point de tension de la grille.
+        %tr
+          %td 10
+          %td IV7 (#{iv.display_symbol})
+          %td La tension redescend.
+        %tr
+          %td 11
+          %td I7 (#{i.display_symbol})
+          %td Tonique.
+        %tr
+          %td 12
+          %td V7 (#{v.display_symbol})
+          %td Le « turnaround », qui relance la grille.
+  %p
+    Les 12 mesures se regroupent en trois phrases de quatre mesures, souvent sur le modèle d'un texte en
+    question-réponse : on chante une phrase, on la répète, puis on y répond.
+
+%section#blues-variantes.mt-4
+  %h2.h3 Les variantes courantes
+  %ul
+    %li
+      %strong Quick change
+      \: on passe sur le IV7 dès la 2e mesure, puis on revient au I7 en 3e mesure.
+    %li
+      Certains blues gardent le V7 en 10e mesure au lieu de revenir au IV7.
+    %li
+      Pour finir un morceau, la 12e mesure reste sur le I7 au lieu de repasser par le V7.
+    %li
+      Le
+      = link_to 'blues mineur', progression_path('blues-mineur')
+      remplace les accords de septième par des accords mineurs sur le I et le IV, et le
+      = link_to 'blues jazz', progression_path('blues-jazz')
+      ajoute des II-V et un accord diminué de passage.
+  %p
+    Le blues se joue le plus souvent en
+    %strong shuffle,
+    avec des croches ternaires (longue – courte) qui donnent son balancement à la grille.
+
+- faq = []
+- faq << Faq::Item.new("Qu'est-ce qu'une grille de blues ?", "La grille de blues est une suite d'accords de 12 mesures, répétée en boucle, sur trois accords de septième de dominante : I7, IV7 et V7. En do : #{symbols.(@progression.chords_in(Key.default))}.")
+- faq << Faq::Item.new('Quels accords pour un blues en la ?', "Un blues en la utilise #{symbols.(in_a)}. À la guitare, on le joue souvent en la ou en mi (#{symbols.(in_e)}), deux tonalités où les cordes à vide servent de basse.")
+- faq << Faq::Item.new('Quelle gamme jouer sur une grille de blues ?', 'La gamme blues et la pentatonique mineure de la tonique fonctionnent sur toute la grille. Pour souligner les changements, on peut jouer le mode mixolydien de chaque accord.')
+= render 'shared/faq', title: 'Questions sur la grille de blues', items: faq

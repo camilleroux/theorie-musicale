@@ -1,0 +1,59 @@
+-# Key-less presentation of the Phrygian mode ("mode phrygien")
+- harmonic = Scale.friendly.find('mineure-harmonique')
+- dominant = harmonic.modes.find_by(mode: 5)
+- mode_path = ->(parent) { parent.main? ? url_for([@scale, @mode]) : url_for([parent, @scale, @mode]) }
+
+%section#phrygien-definition.mt-5
+  %h2 Qu'est-ce que le mode phrygien ?
+  %p
+    Le mode phrygien est le 3e mode de la
+    = link_to 'gamme majeure', scale_path('majeure')
+    \: on joue les notes de do majeur en partant de mi, soit
+    %strong mi, fa, sol, la, si, do, ré
+    (E F G A B C D), uniquement les touches blanches du piano.
+  %p
+    C'est un mode mineur, car sa tierce est mineure (mi – sol). Ce qui le distingue est sa
+    %strong seconde mineure
+    \: un demi-ton seulement entre la tonique et la 2e note (mi – fa). Cette note, le ♭2, lui donne
+    sa couleur sombre, souvent qualifiée d'« espagnole ». Sa formule est 1, ♭2, ♭3, 4, 5, ♭6, ♭7.
+
+%section#phrygien-comparaison.mt-5
+  %h2 Phrygien, éolien et phrygien dominant
+  %ul
+    %li
+      Le
+      = link_to 'mode éolien', url_for([@scale, @scale.modes.find_by(slug: 'eolien')])
+      (la gamme mineure naturelle) ne diffère du phrygien que par sa 2e note : une seconde majeure (fa♯ en mi)
+      au lieu d'une seconde mineure.
+    %li
+      Le
+      = link_to 'phrygien dominant', url_for([harmonic, dominant])
+      \, 5e mode de la gamme mineure harmonique, garde le ♭2 mais hausse la tierce : mi, fa, sol♯, la, si, do, ré.
+      C'est lui qu'on entend dans le flamenco, sur l'accord E de la
+      = link_to 'cadence andalouse', progression_path('cadence-andalouse')
+      \.
+
+%section#phrygien-usage.mt-5
+  %h2 Quand jouer le mode phrygien ?
+  %p
+    En jazz, on le joue sur l'accord mineur 7 du 3e degré d'une tonalité majeure (Em7 en do majeur) et sur
+    = link_to "l'accord phrygien", chord_path('phrygien')
+    \, qui fait entendre le ♭2 (une neuvième mineure). Dans le rock et le metal, le phrygien (et le ♭2 en particulier)
+    sert à créer des riffs tendus et sombres.
+
+%section#phrygien-tonalites.mt-5
+  %h2 Le mode phrygien dans les 12 tonalités
+  .table-responsive
+    %table.table.table-hover.table-striped
+      %thead
+        %tr
+          %th Mode
+          %th Notes
+          %th Gamme majeure d'origine
+      %tbody
+        - @mode.keys_by_tonic.each do |_, parent|
+          - phrygian = @mode.in_key_of(parent)
+          %tr
+            %td= link_to "#{phrygian.mode_key.french_long_name.upcase_first} phrygien", mode_path.(parent)
+            %td= phrygian.keys.map(&:to_s).join(' ')
+            %td= "#{parent.name} (#{parent.french_long_name} majeur)"

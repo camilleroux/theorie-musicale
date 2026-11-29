@@ -1,0 +1,68 @@
+-# Key-less presentation of the harmonic minor scale ("gamme mineure harmonique", ~300 searches/month in France)
+- main = @scale.modes.find_by(mode: 1)
+- dominant = @scale.modes.find_by(mode: 5)
+- mode_path = ->(key, mode) { key.main? ? url_for([@scale, mode]) : url_for([key, @scale, mode]) }
+
+%section#mineure-harmonique-definition.mt-5
+  %h2 Qu'est-ce que la gamme mineure harmonique ?
+  %p
+    La gamme mineure harmonique est la gamme mineure naturelle dont on hausse la
+    %strong 7e note d'un demi-ton.
+    En la mineur, le sol devient sol♯ :
+    %strong la, si, do, ré, mi, fa, sol♯
+    (A B C D E F G♯). En do mineur, on obtient do, ré, mi♭, fa, sol, la♭, si.
+  %p
+    Sa formule est 1, 2, ♭3, 4, 5, ♭6, 7 : une tierce et une sixte mineures, comme dans toute gamme mineure,
+    mais une septième majeure, comme dans la
+    = link_to 'gamme majeure', scale_path('majeure')
+    \.
+
+%section#mineure-harmonique-sensible.mt-5
+  %h2 Pourquoi hausser la 7e note ?
+  %p
+    Dans la gamme mineure naturelle, la 7e note est à un ton de la tonique. Haussée, elle n'en est plus qu'à
+    un demi-ton et devient une
+    %strong sensible,
+    qui « appelle » la tonique. C'est ce qui donne son nom à la gamme : elle sert à construire l'harmonie
+    des tonalités mineures.
+  %p
+    Sur le 5e degré, on obtient ainsi un accord de septième de dominante (E7 en la mineur, G7 en do mineur) qui se
+    résout sur l'accord mineur de la tonique, et sur le 7e degré un accord de septième diminuée (G♯dim7 en la mineur).
+    L'harmonisation complète est détaillée plus bas.
+
+%section#mineure-harmonique-seconde-augmentee.mt-5
+  %h2 La seconde augmentée
+  %p
+    En haussant la 7e note, on creuse l'écart avec la 6e : entre fa et sol♯, il y a un ton et demi, une
+    %strong seconde augmentée.
+    Cet intervalle, absent des gammes majeure et mineure naturelle, donne à la gamme sa couleur « orientale »,
+    qu'on entend dans la musique classique, le flamenco, les musiques d'Europe de l'Est ou le metal néoclassique.
+  %p
+    Pour l'éviter dans une mélodie qui monte, on hausse aussi la 6e note : c'est la
+    = link_to 'gamme mineure mélodique', scale_path('mineure-melodique')
+    \.
+
+%section#mineure-harmonique-modes.mt-5
+  %h2 Les modes les plus utilisés
+  %p
+    Comme la gamme majeure, la mineure harmonique a sept modes (voir le tableau plus haut). Le plus joué est le 5e,
+    = link_to 'le mode mixolydien ♭9 ♭13', url_for([@scale, dominant])
+    \, qu'on appelle aussi
+    %strong phrygien dominant
+    \: en mi, mi, fa, sol♯, la, si, do, ré. C'est le son du flamenco, et en jazz la gamme de l'accord V7♭9 d'une
+    tonalité mineure (E7♭9 en la mineur).
+
+%section#mineure-harmonique-tonalites.mt-5
+  %h2 La gamme mineure harmonique dans les 12 tonalités
+  .table-responsive
+    %table.table.table-hover.table-striped
+      %thead
+        %tr
+          %th Gamme
+          %th Notes
+      %tbody
+        -# Usual spellings of minor keys (C♯ minor rather than D♭ minor, which would need double flats)
+        - %w[C C♯ D E♭ E F F♯ G G♯ A B♭ B].map { |name| Key[name] }.each do |key|
+          %tr
+            %td= link_to "#{key.french_long_name.upcase_first} mineur harmonique", mode_path.(key, main)
+            %td= main.in_key_of(key).keys.map(&:to_s).join(' ')

@@ -45,4 +45,33 @@ class ModesControllerTest < ActionDispatch::IntegrationTest
     assert_select '.detail-intro', /Le mode do dorien compte 7 notes[[:space:]]: do, ré, mi♭, fa, sol, la et si♭\. C'est le 2e mode de la gamme majeure/
     assert_select '.detail-intro', /improviser sur Cm, Cm7/
   end
+
+  test 'the phrygian mode page presents the mode in the 12 keys' do
+    get '/gammes/majeure/modes/phrygien'
+    assert_response :success
+    assert_select 'title', 'Mode phrygien : notes, intervalles et piano | Théorie musicale'
+    assert_select 'meta[name=description][content^=?]', 'Le mode phrygien, 3e mode de la gamme majeure, est un mode mineur'
+    assert_select '#phrygien-tonalites tbody tr', 12
+    assert_select '#phrygien-tonalites a[href=?]', '/tonalite/ab/gammes/majeure/modes/phrygien', text: 'Do phrygien'
+    assert_select '#phrygien-tonalites a[href=?]', '/gammes/majeure/modes/phrygien', text: 'Mi phrygien'
+    assert_select '#phrygien-tonalites a[href=?]', '/tonalite/b/gammes/majeure/modes/phrygien', text: 'Ré dièse phrygien'
+    assert_select 'a[href=?]', '/gammes/mineure-harmonique/modes/mixolydien-9-13'
+
+    get '/tonalite/ab/gammes/majeure/modes/phrygien'
+    assert_select '#phrygien-definition', 0
+    assert_select 'title', /\AMode do phrygien : notes et piano/
+  end
+
+  test 'the major pentatonic page covers guitar and the 12 keys' do
+    get '/gammes/pentatonique/modes/pentatonique-majeure'
+    assert_response :success
+    assert_select 'title', 'Gamme pentatonique majeure : notes et guitare | Théorie musicale'
+    assert_select '#pentatonique-majeure-guitare tbody tr', 6
+    assert_select '#pentatonique-majeure-tonalites tbody tr', 12
+    assert_select '#pentatonique-majeure-tonalites a[href=?]', '/tonalite/g/gammes/pentatonique/modes/pentatonique-majeure'
+    assert_select '#pentatonique-majeure-tonalites a[href=?]', '/gammes/pentatonique/modes/pentatonique-mineure', text: 'Am'
+
+    get '/tonalite/g/gammes/pentatonique/modes/pentatonique-majeure'
+    assert_select '#pentatonique-majeure-definition', 0
+  end
 end

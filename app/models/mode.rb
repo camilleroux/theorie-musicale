@@ -64,11 +64,39 @@ class Mode < ApplicationRecord
     "#{article} #{name}"
   end
 
+  # Modes with their own presentation on the key-less page (app/views/modes/_<scale>_<mode>.html.haml), by "scale/mode" slugs
+  DETAILED = {
+    'majeure/phrygien' => {
+      description: 'Le mode phrygien, 3e mode de la gamme majeure, est un mode mineur avec une seconde mineure (♭2) : ' \
+        'en mi, E F G A B C D. Notes dans les 12 tonalités et accords.'
+    },
+    'pentatonique/pentatonique-majeure' => {
+      title_suffixes: [' : notes, guitare et piano', ' : notes et guitare'],
+      description: 'La gamme pentatonique majeure : la gamme majeure sans ses 4e et 7e degrés (en do : C D E G A). ' \
+        'Notes dans les 12 tonalités, guitare, piano et relative mineure.'
+    }
+  }.freeze
+
+  def detail
+    DETAILED["#{scale.slug}/#{slug}"] unless key
+  end
+
+  def detailed?
+    detail.present?
+  end
+
+  def detail_partial
+    "modes/#{scale.slug.tr('-', '_')}_#{slug.tr('-', '_')}"
+  end
+
   def seo_title
-    SeoTitle.fit(heading, key ? [" : notes et piano", " : notes"] : [" : notes, intervalles et piano", " : notes et intervalles", " : intervalles"])
+    suffixes = key ? [" : notes et piano", " : notes"] : [" : notes, intervalles et piano", " : notes et intervalles", " : intervalles"]
+    SeoTitle.fit(heading, detail&.dig(:title_suffixes) || suffixes)
   end
 
   def seo_description
+    return detail[:description] if detailed?
+
     position = "#{mode == 1 ? '1er' : "#{mode}e"} mode de la gamme #{scale.name.downcase}"
     extras = scale.heptatonic? ? 'position au piano, harmonisation et accords associés' : 'position au piano'
     if key

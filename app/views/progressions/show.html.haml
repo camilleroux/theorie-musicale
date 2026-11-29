@@ -53,6 +53,8 @@
         Pour improviser en #{@tonic.french_long_name} :
         = safe_join(scales.map { |name, path| link_to(name, path) }, ' · ')
 
+  = render @progression.detail_partial if @progression.detailed?
+
   %section.mt-4
     %h2.h3 #{@progression.short_name} dans les 12 tonalités
     .table-responsive

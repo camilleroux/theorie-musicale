@@ -42,8 +42,18 @@ class Scale < ApplicationRecord
       title_suffixes: [' : notes, guitare et piano', ' : notes et guitare'],
       description: 'La gamme pentatonique en 5 notes : pentatonique majeure et mineure, notes dans les 12 tonalités, ' \
         'position à la guitare et au piano.'
+    },
+    'mineure-harmonique' => {
+      title_suffixes: [' : notes, modes et accords', ' : notes et modes'],
+      description: 'La gamme mineure harmonique : la mineure naturelle avec une 7e majeure (en la : A B C D E F G♯). ' \
+        'Notes dans les 12 tonalités, modes et accords.'
     }
   }.freeze
+
+  # Partial of a detailed scale: partial names cannot contain hyphens
+  def detail_partial
+    "scales/#{slug.tr('-', '_')}"
+  end
 
   def detailed?
     key.nil? && DETAILED.key?(slug)

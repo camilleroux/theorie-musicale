@@ -71,6 +71,17 @@ class Progression
     end
   end
 
+  # Progressions with their own section (app/views/progressions/_<slug>.html.haml)
+  DETAILED = %w[blues].freeze
+
+  def detailed?
+    DETAILED.include?(slug)
+  end
+
+  def detail_partial
+    "progressions/#{slug.tr('-', '_')}"
+  end
+
   def seo_title
     SeoTitle.fit(name, [" : accords dans les 12 tonalités", " : accords et tonalités", " : accords"])
   end

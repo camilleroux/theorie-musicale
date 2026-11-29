@@ -1,0 +1,73 @@
+-# Key-less presentation of the major pentatonic scale ("pentatonique majeure")
+- minor = @scale.modes.find_by(mode: 5)
+- mode_path = ->(key, mode) { key.main? ? url_for([@scale, mode]) : url_for([key, @scale, mode]) }
+
+%section#pentatonique-majeure-definition.mt-5
+  %h2 Qu'est-ce que la gamme pentatonique majeure ?
+  %p
+    La gamme pentatonique majeure compte
+    %strong cinq notes :
+    c'est la gamme majeure sans ses 4e et 7e degrés. En do, il reste
+    %strong do, ré, mi, sol, la
+    (C D E G A), soit les degrés 1, 2, 3, 5 et 6. Sans le fa et le si, la gamme ne contient plus aucun demi-ton :
+    toutes ses notes sonnent bien sur l'accord majeur de la tonique.
+  %p
+    Elle partage ses notes avec la
+    = link_to 'pentatonique mineure', mode_path.(Key['C'], minor)
+    de sa relative : la pentatonique de do majeur et celle de la mineur sont les mêmes notes, à partir d'une
+    tonique différente. Voir aussi la page sur
+    = link_to 'la gamme pentatonique', scale_path(@scale)
+    \.
+
+%section#pentatonique-majeure-usage.mt-5
+  %h2 Quand l'utiliser ?
+  %p
+    La pentatonique majeure a un son clair et joyeux. On l'entend dans la country, le folk, la pop, les solos
+    de rock « majeurs » et dans de nombreuses mélodies traditionnelles, comme « Amazing Grace ». Pour improviser,
+    on la joue sur l'accord majeur de la tonique, ou sur toute une grille quand elle reste dans la même tonalité
+    majeure.
+
+%section#pentatonique-majeure-guitare.mt-5
+  %h2 La pentatonique majeure à la guitare
+  %p
+    À la guitare, la pentatonique de sol majeur se joue en position ouverte, entre les cases 0 et 3 :
+  .table-responsive
+    %table.table.table-sm
+      %thead
+        %tr
+          %th Corde
+          %th Cases
+          %th Notes
+      %tbody
+        - [['Mi aigu (e)', '0 – 3', 'mi – sol'], ['Si (B)', '0 – 3', 'si – ré'], ['Sol (G)', '0 – 2', 'sol – la'],
+           ['Ré (D)', '0 – 2', 'ré – mi'], ['La (A)', '0 – 2', 'la – si'], ['Mi grave (E)', '0 – 3', 'mi – sol']].each do |string, frets, notes|
+          %tr
+            %td= string
+            %td= frets
+            %td= notes
+  %p
+    C'est la même forme que la pentatonique de mi mineur, sa relative. Déplacée de cinq cases (cases 5 à 8),
+    elle donne la pentatonique de do majeur, avec la tonique do sur la corde de mi grave, case 8.
+
+%section#pentatonique-majeure-piano.mt-5
+  %h2 La pentatonique majeure au piano
+  %p
+    Au piano, les cinq touches noires forment la pentatonique de fa♯ majeur (fa♯, sol♯, la♯, do♯, ré♯). Sur les
+    touches blanches, la pentatonique de do majeur évite simplement le fa et le si.
+
+%section#pentatonique-majeure-tonalites.mt-5
+  %h2 La pentatonique majeure dans les 12 tonalités
+  .table-responsive
+    %table.table.table-hover.table-striped
+      %thead
+        %tr
+          %th Pentatonique majeure
+          %th Notes
+          %th Relative mineure
+      %tbody
+        - Key.primaries.each do |key|
+          - min = minor.in_key_of(key)
+          %tr
+            %td= link_to "#{key.name} (#{key.french_long_name})", mode_path.(key, @mode)
+            %td= @mode.in_key_of(key).keys.map(&:to_s).join(' ')
+            %td= link_to "#{min.keys.first}m", mode_path.(key, minor)
