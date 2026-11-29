@@ -2,6 +2,6 @@
   %aside.further-reading.mt-5
     %p.mb-0
       Pour aller plus loin :
-      = link_to book[:title], book[:url], rel: book[:rel], target: '_blank'
+      = link_to book[:title], book[:url], rel: book[:rel], target: '_blank', data: { umami_event: 'amazon', umami_event_source: 'further-reading' }
       (#{book[:tag]})
       %span.text-muted — lien affilié

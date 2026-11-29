@@ -15,7 +15,7 @@
           %article.resource-card.card.h-100
             .card-body
               %p.resource-card__tag= resource[:tag]
-              %h3.h5.mt-0= link_to resource[:title], resource[:url], rel: resource[:rel], target: (resource[:rel] ? '_blank' : nil), class: 'stretched-link'
+              %h3.h5.mt-0= link_to resource[:title], resource[:url], rel: resource[:rel], target: (resource[:rel] ? '_blank' : nil), class: 'stretched-link', data: (resource[:url].include?('amazon.fr') ? { umami_event: 'amazon', umami_event_source: 'ressources' } : nil)
               %p.mb-0= typo_fr(resource[:text])
 
 %p.small.text-muted.mt-5

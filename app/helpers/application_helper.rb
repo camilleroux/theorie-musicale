@@ -1,5 +1,6 @@
 module ApplicationHelper
   AUTHOR_ID = 'https://www.camilleroux.com/#person'
+  UMAMI_WEBSITE_ID = '744d9792-6815-44c5-8680-b998c4ded841' # stats.camilleroux.com
   AUTHOR_PHOTO_URL = 'https://www.camilleroux.com/content/images/size/w256h256/format/jpeg/2025/05/camillecouleur---lowres-2.jpg'
 
   # Logo: an eighth note on a staff, drawn in currentColor

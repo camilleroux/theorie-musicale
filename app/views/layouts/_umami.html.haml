@@ -1,0 +1,14 @@
+-# Umami (cookie-free, self-hosted), through the site's /stats/ relay. Clicks on [data-umami-event] links are counted too.
+- if Rails.env.production?
+  :javascript
+    // Same filter as art.camilleroux.com: drop automated browsers and the near-square
+    // desktop screens of scraper fleets (real monitors run from 5:4 to 16:9 and wider).
+    window.lumenFilter = function (type, payload) {
+      var n = navigator, s = screen;
+      if (n.webdriver) return null;
+      var desktop = !matchMedia('(pointer: coarse)').matches && !n.maxTouchPoints;
+      if (desktop && s.width / s.height < 1.2) return null;
+      return payload;
+    };
+  %script{defer: true, src: '/stats/lumen.js', 'data-website-id': ApplicationHelper::UMAMI_WEBSITE_ID, 'data-host-url': '/stats',
+    'data-domains': 'theoriemusicale.camilleroux.com', 'data-before-send': 'lumenFilter', 'data-performance': 'true'}

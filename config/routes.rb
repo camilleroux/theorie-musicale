@@ -8,6 +8,10 @@ Rails.application.routes.draw do
   get 'llms.txt' => 'llms#show', as: :llms, format: false
   get 'sitemap.xml' => 'sitemaps#show', as: :sitemap, format: false
 
+  # Umami relay (see StatsController)
+  get 'stats/lumen.js' => 'stats#relay', format: false
+  post 'stats/api/lumen.json' => 'stats#relay', format: false
+
   resources :keys, only: [:show], path: 'tonalite' do
     resources :chords, only: [:index, :show], path: 'accords' do
       get 'guitare-:position', action: :guitar, on: :member, as: :guitar, format: true, constraints: {position: /[1-3]/, format: 'svg'}
