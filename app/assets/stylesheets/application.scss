@@ -836,6 +836,13 @@ nav.navbar.bg-dark {
   text-transform: uppercase;
 }
 
+.further-reading {
+  padding: 1rem 1.25rem;
+  border-left: 3px solid $primary;
+  background: rgba($primary, .05);
+  font-size: .95rem;
+}
+
 .scale-card__modes {
   display: flex;
   flex-wrap: wrap;

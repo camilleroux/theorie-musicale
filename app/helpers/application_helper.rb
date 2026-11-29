@@ -1,5 +1,6 @@
 module ApplicationHelper
   AUTHOR_ID = 'https://www.camilleroux.com/#person'
+  GA4_MEASUREMENT_ID = nil # TODO: 'G-…' of GA4 property 386715920
   AUTHOR_PHOTO_URL = 'https://www.camilleroux.com/content/images/size/w256h256/format/jpeg/2025/05/camillecouleur---lowres-2.jpg'
 
   # Logo: an eighth note on a staff, drawn in currentColor

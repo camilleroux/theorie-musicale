@@ -27,6 +27,7 @@
   -# Fraunces for page titles, Inter for everything else. Inter lacks ♯ ♭ ♮: browsers fall back to the system symbol font, which renders them better than Noto Music
   %link{rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;700;800&display=swap'}
   <meta name="google-site-verification" content="SueIOm5OP8R5QoMCc_V3ODVd-jZZeynl1iE17FXH8vc" />
+  = render :partial => 'layouts/ga'
   = render :partial => 'layouts/stylesheets'
 
   -# defer: downloaded in parallel, run once the page is parsed (staffs and play buttons wait for DOM ready anyway)

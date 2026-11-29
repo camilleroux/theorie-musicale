@@ -1,13 +1,18 @@
 module ResourcesHelper
-  AMAZON = 'http://www.amazon.fr/gp/product/%s/ref=as_li_tl?ie=UTF8&camp=1642&creative=19458&creativeASIN=%s&linkCode=as2&tag=theoriemusicale-21'
+  AMAZON = 'https://www.amazon.fr/dp/%s?tag=theoriemusicale-21'
   BLOG = 'https://www.camilleroux.com'
+
+  PARTITION_INTERIEURE = { title: 'La partition intérieure', tag: 'Jacques Siron', rel: 'sponsored noopener', url: format(AMAZON, '2907891030'),
+    text: "Le livre de référence sur la théorie musicale pour le jazz et les musiques improvisées. Une vraie bible de 768 pages, utile au débutant comme à l'improvisateur aguerri, à l'enseignant ou au simple curieux." }.freeze
+
+  # Book suggested at the bottom of scale and mode pages. Set to nil to hide the box (e.g. if the book is out of stock on Amazon).
+  FURTHER_READING = PARTITION_INTERIEURE
 
   # rel: affiliate links are "sponsored", other external sites "nofollow", the author's blog is followed
   RESOURCE_SECTIONS = [
     ['Livres', [
-      { title: 'La partition intérieure', tag: 'Jacques Siron', rel: 'sponsored noopener', url: format(AMAZON, '2907891030', '2907891030'),
-        text: "Le livre de référence sur la théorie musicale pour le jazz et les musiques improvisées. Une vraie bible de 768 pages, utile au débutant comme à l'improvisateur aguerri, à l'enseignant ou au simple curieux." },
-      { title: 'Théorie de la musique', tag: 'Adolphe Danhauser', rel: 'sponsored noopener', url: format(AMAZON, 'B00006RJNJ', 'B00006RJNJ'),
+      PARTITION_INTERIEURE,
+      { title: 'Théorie de la musique', tag: 'Adolphe Danhauser', rel: 'sponsored noopener', url: format(AMAZON, 'B00006RJNJ'),
         text: "L'un des piliers de la pédagogie musicale, très centré sur la notation : un peu le Bescherelle de la musique." }
     ]],
     ['Sites web', [

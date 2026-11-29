@@ -8,6 +8,12 @@ class ModesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'should suggest a book with a sponsored affiliate link' do
+    get '/gammes/majeure/modes/dorien'
+    assert_select '.further-reading a[rel=?][href=?]', 'sponsored noopener', 'https://www.amazon.fr/dp/2907891030?tag=theoriemusicale-21'
+    assert_select '.further-reading', /lien affilié/
+  end
+
   test 'should use searched names in titles' do
     get '/tonalite/d/gammes/mineure-harmonique/modes/mineure-harmonique'
     assert_select 'title', 'Gamme de ré mineur harmonique : notes et piano | Théorie musicale'

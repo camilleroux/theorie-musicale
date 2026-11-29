@@ -10,6 +10,7 @@ class ScalesControllerTest < ActionDispatch::IntegrationTest
     scale = Scale.first
     get "/gammes/#{scale.slug}"
     assert_response :success
+    assert_select '.further-reading a[rel~=sponsored]'
   end
 end
 

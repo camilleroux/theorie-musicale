@@ -10,6 +10,7 @@ class ChordsControllerTest < ActionDispatch::IntegrationTest
     chord = Chord.first
     get "/accords/#{chord.slug}"
     assert_response :success
+    assert_select '.further-reading', 0
   end
 
   test 'should keep the old title and description, and the searched symbol in the heading' do

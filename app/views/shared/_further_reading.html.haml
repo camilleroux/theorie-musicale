@@ -1,0 +1,7 @@
+- if (book = ResourcesHelper::FURTHER_READING)
+  %aside.further-reading.mt-5
+    %p.mb-0
+      Pour aller plus loin :
+      = link_to book[:title], book[:url], rel: book[:rel], target: '_blank'
+      (#{book[:tag]})
+      %span.text-muted — lien affilié
