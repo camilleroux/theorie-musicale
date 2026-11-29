@@ -19,4 +19,10 @@ class ChordSnippetTest < ActiveSupport::TestCase
     assert_not chord.legacy_snippet?
     assert_match(/\AAccord septième de dominante \(C7/, chord.seo_title)
   end
+
+  test 'key-less major and minor triads start their title with the symbol in C' do
+    assert_equal 'Accord C (do majeur) : accord majeur, guitare', Chord.friendly.find('majeur').seo_title
+    assert_equal 'Accord Cm (do mineur) : accord mineur, guitare', Chord.friendly.find('mineur').seo_title
+    assert_equal 'Accord D (ré) Majeur', Chord.friendly.find('majeur').in_key_of('D').seo_title
+  end
 end

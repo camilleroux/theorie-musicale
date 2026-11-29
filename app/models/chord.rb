@@ -98,7 +98,23 @@ class Chord < ApplicationRecord
     return title(true) if legacy_snippet?
 
     suffixes = guitar? ? [" : notes, guitare et piano", " : guitare et piano", " : guitare"] : [" : notes et piano", " : notes"]
+    return SeoTitle.fit(*symbol_first_title) if symbol_first?
+
     SeoTitle.fit(heading, suffixes)
+  end
+
+  # The key-less major and minor triads are searched as "accord c" / "accord cm": their title starts
+  # with the symbol in C, otherwise Google shows "Accord C# (do dièse) Mineur" (Ahrefs, 2026-11-29)
+  SYMBOL_FIRST = %w[majeur mineur].freeze
+
+  def symbol_first?
+    key.nil? && SYMBOL_FIRST.include?(slug)
+  end
+
+  def symbol_first_title
+    c = in_c
+    ["Accord #{c.search_symbol} (#{c.full_name})",
+     [" : accord #{name.downcase}, guitare et piano", " : accord #{name.downcase}, guitare", " : guitare et piano"]]
   end
 
   def seo_description

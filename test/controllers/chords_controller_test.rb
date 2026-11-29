@@ -74,7 +74,7 @@ class ChordsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'h1', /Cmaj7/
 
     get '/accords/majeur'
-    assert_select 'title', /\AAccord majeur \(C, do majeur\)/
+    assert_select 'title', /\AAccord C \(do majeur\) : accord majeur/
   end
 
   test 'should link the art site from the author box' do
