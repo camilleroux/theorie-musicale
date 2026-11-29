@@ -19,7 +19,7 @@
     .card-body
       -title @scale.seo_title
       %h1.mb-3= "Gamme #{@scale.name.downcase}"
-      %p.mb-3= description @scale.information
+      %p.mb-3= description @scale.seo_description
       %dl.detail-hero__facts
         %dt Intervalles
         %dd
@@ -50,6 +50,8 @@
                 = link_to mode, [@key, @scale, mode]
               %td
                 = mode.step_names.join(" - ")
+
+  = render @scale.slug if @scale.detailed?
 
   -if @scale.heptatonic?
     %nav#harmonization

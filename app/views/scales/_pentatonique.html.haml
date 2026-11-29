@@ -1,0 +1,86 @@
+-# Key-less presentation of the pentatonic scale ("gamme pentatonique", ~2 500 searches/month in France)
+- major = @scale.modes.find_by(mode: 1)
+- minor = @scale.modes.find_by(mode: 5)
+- mode_path = ->(key, mode) { key.main? ? url_for([@scale, mode]) : url_for([key, @scale, mode]) }
+
+%section#pentatonique-definition.mt-5
+  %h2 Qu'est-ce que la gamme pentatonique ?
+  %p
+    Une gamme pentatonique compte
+    %strong cinq notes
+    par octave, contre sept pour la gamme majeure. La plus courante retire les 4e et 7e degrés de la gamme majeure :
+    en do, il reste
+    %strong do, ré, mi, sol, la
+    (C D E G A). Sans ces deux notes, la gamme ne contient plus de demi-ton, ce qui explique qu'on puisse jouer
+    presque n'importe quelle note sur l'accord sans dissonance marquée.
+  %p
+    On la retrouve partout : blues, rock, folk, musiques traditionnelles d'Asie ou d'Afrique de l'Ouest, et dans
+    l'improvisation, où c'est souvent la première gamme qu'on apprend.
+
+%section#pentatonique-majeure-mineure.mt-5
+  %h2 Pentatonique majeure et pentatonique mineure
+  %p
+    Les mêmes cinq notes donnent deux gammes selon la note de départ :
+  %ul
+    %li
+      la
+      = link_to 'pentatonique majeure', mode_path.(Key['C'], major)
+      (degrés 1, 2, 3, 5, 6) : en do, C D E G A ;
+    %li
+      la
+      = link_to 'pentatonique mineure', mode_path.(Key['C'], minor)
+      (degrés 1, ♭3, 4, 5, ♭7), qui part de la 5e note de la majeure (le 6e degré de la gamme majeure) : en la, A C D E G.
+  %p
+    La mineure de la et la majeure de do ont donc exactement les mêmes notes, comme la gamme de la mineur
+    naturelle est la relative de do majeur. En ajoutant la quinte diminuée (♭5) à la pentatonique mineure,
+    on obtient la
+    = link_to 'gamme blues', scale_path('blues')
+    \.
+
+%section#pentatonique-tonalites.mt-5
+  %h2 La gamme pentatonique dans les 12 tonalités
+  .table-responsive
+    %table.table.table-hover.table-striped
+      %thead
+        %tr
+          %th Pentatonique majeure
+          %th Notes
+          %th Relative mineure
+      %tbody
+        - Key.primaries.each do |key|
+          - maj = major.in_key_of(key)
+          - min = minor.in_key_of(key)
+          %tr
+            %td= link_to "#{key.name} (#{key.french_long_name})", mode_path.(key, major)
+            %td= maj.keys.map(&:to_s).join(' ')
+            %td= link_to "#{min.keys.first}m", mode_path.(key, minor)
+
+%section#pentatonique-guitare.mt-5
+  %h2 La gamme pentatonique à la guitare
+  %p
+    À la guitare, on apprend en général la pentatonique mineure par « positions » (ou boîtes), cinq formes
+    qui couvrent tout le manche. La première position de la pentatonique de la mineur se joue entre les cases 5 et 8 :
+  .table-responsive
+    %table.table.table-sm
+      %thead
+        %tr
+          %th Corde
+          %th Cases
+          %th Notes
+      %tbody
+        - [['Mi aigu (e)', '5 – 8', 'la – do'], ['Si (B)', '5 – 8', 'mi – sol'], ['Sol (G)', '5 – 7', 'do – ré'],
+           ['Ré (D)', '5 – 7', 'sol – la'], ['La (A)', '5 – 7', 'ré – mi'], ['Mi grave (E)', '5 – 8', 'la – do']].each do |string, frets, notes|
+          %tr
+            %td= string
+            %td= frets
+            %td= notes
+  %p
+    La même forme donne la pentatonique de do majeur : seule la note sur laquelle on s'appuie change.
+    Déplacée de deux cases vers le haut (cases 7 à 10), elle donne la pentatonique de si mineur.
+
+%section#pentatonique-piano.mt-5
+  %h2 La gamme pentatonique au piano
+  %p
+    Au piano, les cinq touches noires forment une gamme pentatonique : fa♯, sol♯, la♯, do♯, ré♯, soit la
+    pentatonique majeure de fa♯ ou la pentatonique mineure de ré♯. Sur les touches blanches, la pentatonique
+    de do majeur (do, ré, mi, sol, la) et celle de la mineur (la, do, ré, mi, sol) évitent simplement le fa et le si.

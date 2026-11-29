@@ -36,9 +36,27 @@ class Scale < ApplicationRecord
     notes.size == 7
   end
 
+  # Scales with their own presentation on the key-less page (app/views/scales/_<slug>.html.haml)
+  DETAILED = {
+    'pentatonique' => {
+      title_suffixes: [' : notes, guitare et piano', ' : notes et guitare'],
+      description: 'La gamme pentatonique en 5 notes : pentatonique majeure et mineure, notes dans les 12 tonalités, ' \
+        'position à la guitare et au piano.'
+    }
+  }.freeze
+
+  def detailed?
+    key.nil? && DETAILED.key?(slug)
+  end
+
   def seo_title
     suffixes = heptatonic? ? [" : notes, modes et harmonisation", " : notes et modes"] : [" : notes et modes", " : notes"]
+    suffixes = DETAILED[slug][:title_suffixes] if detailed?
     SeoTitle.fit("Gamme #{name.downcase}", suffixes)
+  end
+
+  def seo_description
+    detailed? ? DETAILED[slug][:description] : information
   end
 
   def self.resolve(symbol)
