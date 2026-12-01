@@ -18,10 +18,10 @@ class ProgressionsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', '/accords/majeur-7', text: 'Cmaj7'
   end
 
-  test 'should suggest the further reading book on a progression page' do
+  test 'should link to the resources page from a progression page' do
     get '/progressions/ii-v-i-majeur'
-    assert_select '.further-reading a[rel=?][data-umami-event=amazon]', 'sponsored noopener'
-    assert_select '.further-reading', /lien affilié/
+    assert_select '.further-reading a[href=?][data-umami-event=ressources-link]', '/pages/ressources'
+    assert_select '.further-reading a[rel~=sponsored]', 0
   end
 
   test 'should not find an unknown progression' do
