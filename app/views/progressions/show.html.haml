@@ -74,6 +74,8 @@
               - @progression.chords_in(tonic).each_with_index do |chord, step|
                 %td.play-cell{data: {play_step: step}}= render 'chord_link', chord: chord
 
+  = render 'shared/further_reading'
+
   %nav.mt-5
     %h2.h4 Autres progressions
     %ul
